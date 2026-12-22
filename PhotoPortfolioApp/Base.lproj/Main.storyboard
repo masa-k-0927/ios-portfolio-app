@@ -1,24 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Photo View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="PhotoViewController" customModule="PhotoPortfolioApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="mcg-vu-jiU">
+                                <rect key="frame" x="0.0" y="123" width="393" height="695"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="2sP-Ho-lqj">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="L2P-1Q-kE6">
+                                <rect key="frame" x="0.0" y="59" width="393" height="64"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="BYZ-38-t0r" id="2ET-Z5-BZD"/>
+                                </connections>
+                            </searchBar>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="mcg-vu-jiU" firstAttribute="top" secondItem="L2P-1Q-kE6" secondAttribute="bottom" id="Nqb-nO-vQK"/>
+                            <constraint firstItem="L2P-1Q-kE6" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="ROi-QV-bc3"/>
+                            <constraint firstItem="mcg-vu-jiU" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="S3I-z4-Gz4"/>
+                            <constraint firstItem="L2P-1Q-kE6" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="X65-OF-Kdb"/>
+                            <constraint firstItem="L2P-1Q-kE6" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="aUL-Wf-VxF"/>
+                            <constraint firstItem="mcg-vu-jiU" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="nBg-Sg-Lc4"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="mcg-vu-jiU" secondAttribute="bottom" id="tRG-Rw-OA7"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="collectionView" destination="mcg-vu-jiU" id="ksM-Pb-2ds"/>
+                        <outlet property="searchBar" destination="L2P-1Q-kE6" id="eki-xg-gJE"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="138.1679389312977" y="130.98591549295776"/>
+        </scene>
+        <!--Photo Detail View Controller-->
+        <scene sceneID="xFW-Mj-ok0">
+            <objects>
+                <viewController storyboardIdentifier="PhotoDetailViewController" id="PQZ-FI-MPk" customClass="PhotoDetailViewController" customModule="PhotoPortfolioApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="brp-8d-Hbx">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WCW-Wz-PKh">
+                                <rect key="frame" x="345" y="67" width="40" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="04K-yi-pwr"/>
+                                    <constraint firstAttribute="width" constant="40" id="qtE-Eg-7l8"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="xmark.circle" catalog="system">
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="closeButtonTapped:" destination="PQZ-FI-MPk" eventType="touchUpInside" id="jNd-nS-GQl"/>
+                                </connections>
+                            </button>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="YH2-Q1-rR8">
+                                <rect key="frame" x="0.0" y="812" width="393" height="26"/>
+                            </pageControl>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="dTL-QQ-PmO"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="dTL-QQ-PmO" firstAttribute="trailing" secondItem="WCW-Wz-PKh" secondAttribute="trailing" constant="8" id="7xL-7I-bTL"/>
+                            <constraint firstItem="dTL-QQ-PmO" firstAttribute="trailing" secondItem="YH2-Q1-rR8" secondAttribute="trailing" id="KXP-ii-u21"/>
+                            <constraint firstItem="YH2-Q1-rR8" firstAttribute="bottom" secondItem="dTL-QQ-PmO" secondAttribute="bottom" constant="20" id="MgF-4i-eGX"/>
+                            <constraint firstItem="WCW-Wz-PKh" firstAttribute="top" secondItem="dTL-QQ-PmO" secondAttribute="top" constant="8" id="fus-nW-wi4"/>
+                            <constraint firstItem="YH2-Q1-rR8" firstAttribute="leading" secondItem="dTL-QQ-PmO" secondAttribute="leading" id="rdp-v5-yhn"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="closeButton" destination="WCW-Wz-PKh" id="9xO-uo-ySl"/>
+                        <outlet property="pageControl" destination="YH2-Q1-rR8" id="YeD-Db-Uxb"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Vap-4f-rAQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="138" y="-546"/>
+        </scene>
+        <!--Photo Page Content View Controller-->
+        <scene sceneID="ZsU-mL-HiN">
+            <objects>
+                <viewController storyboardIdentifier="PhotoPageContentViewController" id="c7X-JS-aW2" customClass="PhotoPageContentViewController" customModule="PhotoPortfolioApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ufV-M5-CJC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="1Ng-At-PzM">
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="def-sH-DM2"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="def-sH-DM2" firstAttribute="bottom" secondItem="1Ng-At-PzM" secondAttribute="bottom" id="7Q3-he-aha"/>
+                            <constraint firstItem="1Ng-At-PzM" firstAttribute="leading" secondItem="def-sH-DM2" secondAttribute="leading" id="EyG-e9-ia7"/>
+                            <constraint firstItem="1Ng-At-PzM" firstAttribute="top" secondItem="def-sH-DM2" secondAttribute="top" id="Sgi-S8-UDU"/>
+                            <constraint firstItem="def-sH-DM2" firstAttribute="trailing" secondItem="1Ng-At-PzM" secondAttribute="trailing" id="n2I-ou-6b6"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="imageView" destination="1Ng-At-PzM" id="szA-ZU-OWJ"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Khp-lV-QLa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="956" y="-546"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="xmark.circle" catalog="system" width="128" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>
